@@ -1,24 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
 
-    <!-- Konfiguracja produkcyjna: zaufanie tylko do systemowych CA.
-         Dzięki temu mitmproxy z certyfikatem użytkownika NIE odszyfruje ruchu
-         (kroki 2-3 sprawozdania). -->
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
     </base-config>
 
-    <!-- KROK 4: w buildzie debug ufaj także certyfikatom użytkownika (user CA),
-         żeby mitmproxy mógł przechwycić i odszyfrować ruch (kroki 4-5).
-         debug-overrides dotyczy WYŁĄCZNIE buildów debugowalnych - w release
-         nie ma żadnego wpływu. -->
+
     <debug-overrides>
         <trust-anchors>
             <certificates src="user" />
             <certificates src="system" />
         </trust-anchors>
     </debug-overrides>
+    -->
 
 </network-security-config>

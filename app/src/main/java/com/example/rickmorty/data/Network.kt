@@ -5,22 +5,19 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
 
 object Network {
 
     private const val BASE_URL = "https://rickandmortyapi.com/"
 
-    // ===== KROK 6: CERTIFICATE PINNING =====
-    // ENABLE_PINNING = false  -> kroki 2-5 (po dodaniu user CA w NSC MITM działa)
-    // ENABLE_PINNING = true   -> kroki 7-8 (pinning blokuje certyfikat mitmproxy)
     private const val ENABLE_PINNING = false
-
-    // Podmień na SPKI uzyskany openssl-em ze strony rickandmortyapi.com
-    // (patrz sprawozdanie, krok 6). Format: "sha256/<base64>".
-    private const val PIN = "sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-
+    private const val PIN = "sha256/4HQtdsbE14lqcEw5YHG4JVx5rHWfpCmS09cZ0yfVd4U="
     private fun buildClient(): OkHttpClient {
         val builder = OkHttpClient.Builder()
+            .connectTimeout(60, TimeUnit.SECONDS)
+            .readTimeout(120, TimeUnit.SECONDS)
+            .callTimeout(180, TimeUnit.SECONDS)
             .addInterceptor(
                 HttpLoggingInterceptor().apply {
                     level = HttpLoggingInterceptor.Level.BASIC
